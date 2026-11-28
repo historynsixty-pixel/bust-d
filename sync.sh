@@ -19,8 +19,10 @@ for f in sys.argv[1:]:
         s = ('<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n'
              '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
              '<link rel="icon" href="/assets/bustd-mark.svg" type="image/svg+xml">\n') + s
-    i = s.rfind('</body>')
-    s = s[:i] + tabs + s[i:] if i != -1 else s + tabs
+    # Skip the switcher on a page that already links to the logo system in its own nav.
+    if not (f == 'index.html' and 'href="/logo"' in s):
+        i = s.rfind('</body>')
+        s = s[:i] + tabs + s[i:] if i != -1 else s + tabs
     open(f, 'w').write(s)
 PY
 echo "Synced. Commit and push to publish."

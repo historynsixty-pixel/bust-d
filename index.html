@@ -47,6 +47,9 @@ svg.mark{overflow:visible;stroke-width:3.2;aspect-ratio:208/160;height:auto;disp
 .nav .logo{display:flex;align-items:center;gap:8px;font:700 italic 24px/1 var(--script);text-decoration:none}
 .nav .logo svg{width:38px}
 .nav .mid{opacity:.75}
+.nav-r{display:flex;align-items:center;gap:clamp(10px,2vw,22px)}
+.nav-link{text-decoration:none;padding-block:8px;border-bottom:1px solid transparent;transition:border-color .4s var(--ease)}
+.nav-link:hover{border-bottom-color:currentColor}
 .pill{font:800 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:12px 17px;border-radius:999px;background:var(--wine);color:var(--blush);text-decoration:none;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:background-color .5s var(--ease),color .5s var(--ease),transform .4s var(--ease)}
 .pill:hover{transform:translateY(-2px)}
 .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--pink);animation:ping 1.8s infinite}
@@ -229,6 +232,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;al
 @media (max-width:760px){
   :root{--cw:74%}
   .nav .mid{display:none}
+  .nav .logo span{display:none}
+  .nav-link{letter-spacing:.1em}
   .hero-foot .meta{justify-items:start}
   .mani .row{grid-template-columns:1fr}
   .bra{grid-template-columns:1fr}
@@ -268,7 +273,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;al
 <nav class="nav" aria-label="Main">
   <a class="logo" href="#top" aria-label="Bust'd home"><svg class="mark" aria-hidden="true"><use href="#mk"/></svg><span>Bust'D</span></a>
   <span class="label mid">Drop 1 · Coming soon</span>
-  <a class="pill" href="#waitlist"><span class="dot" aria-hidden="true"></span>Join the list</a>
+  <span class="nav-r"><a class="label nav-link" id="logoLink" href="/logo">Logo system</a><a class="pill" href="#waitlist"><span class="dot" aria-hidden="true"></span>Join the list</a></span>
 </nav>
 
 <div class="hero-wrap" id="top">
@@ -582,6 +587,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;al
       if(window.gsap&&document.documentElement.classList.contains('motion')) gsap.fromTo(top,{scale:.93},{scale:1,duration:.9,ease:'elastic.out(1,.55)',overwrite:'auto'});
     }));});
 
+  if(/claude|anthropic/i.test(location.hostname)){const l=$('#logoLink');l.href='https://claude.ai/artifact/6aBfrtq2YDPEuMqersQQ7x';l.target='_blank';l.rel='noopener';}
+
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce||!window.gsap||!window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
@@ -733,19 +740,3 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;al
   addEventListener('load',refit);
 })();
 </script>
-<!-- site-tabs: added by sync.sh, do not edit inside the page -->
-<style>
-.site-tabs{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:9999;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(90,21,38,.92);box-shadow:0 6px 24px rgba(78,17,33,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:600 12px/1 "Manrope",system-ui,sans-serif;letter-spacing:.04em}
-.site-tabs a{color:#F2DEDB;text-decoration:none;padding:9px 14px;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s}
-.site-tabs a:hover{background:rgba(242,222,219,.14)}
-.site-tabs a[aria-current="page"]{background:#F2DEDB;color:#5A1526}
-.site-tabs a:focus-visible{outline:2px solid #F2DEDB;outline-offset:2px}
-</style>
-<nav class="site-tabs" aria-label="Site pages">
-  <a href="/" data-tab="home">Coming soon</a>
-  <a href="/logo" data-tab="logo">Logo system</a>
-</nav>
-<script>
-(function(){var p=location.pathname.replace(/\/+$/,'');var cur=p.indexOf('/logo')===0?'logo':'home';var a=document.querySelector('.site-tabs a[data-tab="'+cur+'"]');if(a)a.setAttribute('aria-current','page');})();
-</script>
-<!-- /site-tabs -->
