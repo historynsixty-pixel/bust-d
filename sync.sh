@@ -16,9 +16,14 @@ for f in sys.argv[1:]:
     s = re.sub(r'<!-- site-tabs:.*?<!-- /site-tabs -->\n?', '', s, flags=re.S)
     # Artifact sources are fragments: give them a real document head for the live site.
     if not s.lstrip().lower().startswith('<!doctype'):
-        s = ('<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n'
-             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-             '<link rel="icon" href="/assets/bustd-mark.svg" type="image/svg+xml">\n') + s
+        head = '<!doctype html>\n<html lang="en">\n'
+        if 'charset' not in s[:2000].lower():
+            head += '<meta charset="utf-8">\n'
+        if 'name="viewport"' not in s:
+            head += '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+        if 'rel="icon"' not in s:
+            head += '<link rel="icon" href="/assets/bustd-mark.svg" type="image/svg+xml">\n'
+        s = head + s
     # Skip the switcher on a page that already links to the logo system in its own nav.
     if not (f == 'index.html' and 'href="/logo"' in s):
         i = s.rfind('</body>')

@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="/assets/bustd-mark.svg" type="image/svg+xml">
 <title>Bust'd Coming Soon</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -272,7 +272,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;al
 
 <nav class="nav" aria-label="Main">
   <a class="logo" href="#top" aria-label="Bust'd home"><svg class="mark" aria-hidden="true"><use href="#mk"/></svg><span>Bust'D</span></a>
-  <span class="label mid">Drop 1 · Coming soon</span>
+  <span class="label mid">Drop 1 &middot; Coming soon</span>
   <span class="nav-r"><a class="label nav-link" id="logoLink" href="/logo">Logo system</a><a class="pill" href="#waitlist"><span class="dot" aria-hidden="true"></span>Join the list</a></span>
 </nav>
 
@@ -312,7 +312,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;al
     </div>
     <div class="hero-foot">
       <p>Swimwear for a fuller bust. Real support, cut by cup size, in prints you'll want to be seen in.</p>
-      <div class="meta"><span class="label">Sydney · @bustdwear</span><span class="scroll-cue label"><i></i>Scroll</span></div>
+      <div class="meta"><span class="label">Sydney &middot; @bustdwear</span><span class="scroll-cue label"><i></i>Scroll</span></div>
     </div>
   </div>
   <div class="blot" aria-hidden="true"></div>
@@ -359,7 +359,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;al
 
 <section class="drop sheet" id="drop" data-nav="light" aria-labelledby="drop-h">
   <div class="in drop-intro">
-    <div class="lhs"><span class="label">Drop 1 · Three tops</span><h2 class="h2" id="drop-h"><span class="mask"><span>Picked from the cherry tree.</span></span></h2></div>
+    <div class="lhs"><span class="label">Drop 1 &middot; Three tops</span><h2 class="h2" id="drop-h"><span class="mask"><span>Picked from the cherry tree.</span></span></h2></div>
     <p data-rise>Three styles to start, each named after a cherry. These are example designs to show the layout. Amy's real pieces, photos and prices go here.</p>
   </div>
   <div class="drop-wrap">
@@ -368,7 +368,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;al
     <article class="bra" data-bg="#F2DEDB" data-name="The Morello">
       <div class="copy">
         <span class="num" aria-hidden="true">01</span>
-        <span class="style label">Balconette · Underwire</span>
+        <span class="style label">Balconette &middot; Underwire</span>
         <h3>The Morello</h3>
         <p class="desc">A straight-across balconette with a firm underwire and wide straps. Lifts and rounds without any plunge.</p>
         <ul><li>D to H</li><li>Moulded cups</li><li>Cherry print</li></ul>
@@ -420,7 +420,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;al
     <article class="bra" data-bg="#F3E2B3" data-name="The Rainier">
       <div class="copy">
         <span class="num" aria-hidden="true">02</span>
-        <span class="style label">Halter triangle · Hidden support</span>
+        <span class="style label">Halter triangle &middot; Hidden support</span>
         <h3>The Rainier</h3>
         <p class="desc">The look of a string triangle, with a sewn-in underwire band and a sling inside each cup so it actually holds.</p>
         <ul><li>D to GG</li><li>Neck and back ties</li><li>Contrast binding</li></ul>
@@ -463,7 +463,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;al
     <article class="bra" data-bg="#F6C6CF" data-name="The Maraschino">
       <div class="copy">
         <span class="num" aria-hidden="true">03</span>
-        <span class="style label">Deep plunge · Padded</span>
+        <span class="style label">Deep plunge &middot; Padded</span>
         <h3>The Maraschino</h3>
         <p class="desc">A low plunge with side support panels that pull everything in and up. Made for showing off, with nothing slipping.</p>
         <ul><li>DD to H</li><li>Side slings</li><li>Gingham</li></ul>
@@ -557,7 +557,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;al
 </section>
 
 <footer data-nav="dark">
-  <div class="in"><span>Swimwear for D cups and up · Coming soon</span><a href="https://www.instagram.com/bustdwear/" target="_blank" rel="noopener">Instagram @bustdwear</a></div>
+  <div class="in"><span>Swimwear for D cups and up &middot; Coming soon</span><a href="https://www.instagram.com/bustdwear/" target="_blank" rel="noopener">Instagram @bustdwear</a></div>
   <div class="foot-giant" aria-hidden="true">Bust'D</div>
 </footer>
 
@@ -577,7 +577,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;al
   $('#mq').innerHTML=unit+unit+unit;
   // waitlist (preview only)
   $('#wl').addEventListener('submit',e=>{e.preventDefault();const v=$('#email'),s=$('#wlStatus');
-    s.textContent=v.checkValidity()&&v.value?'Looks good. Sign-ups will be switched on before launch, so this one wasn’t saved.':'Enter an email address like name@example.com.';});
+    s.textContent=v.checkValidity()&&v.value?'Looks good. Sign-ups will be switched on before launch, so this one wasn\u2019t saved.':'Enter an email address like name@example.com.';});
   // colourways: each swatch recolours its example top
   $$('.bra').forEach(b=>{const top=$('svg.top',b),name=$('.cname',b),sws=$$('.sw',b);
     sws.forEach(sw=>sw.addEventListener('click',()=>{
