@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<link rel="icon" href="/assets/bustd-mark.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bust'd Swim Lookbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: editorial lookbook, alternating image/text spreads on desktop, stacked on phone */
+:root{
+  --blush:#F2DEDB; --wine:#5A1526; --cherry:#A8233C; --cream:#FBF4EF;
+  --bg:var(--cream); --fg:#2E0F17; --muted:#6E4A52; --line:#E6CFCB; --panel:var(--blush); --accent:var(--cherry);
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1C0A0F;--fg:#F6E6E3;--muted:#C9A9AF;--line:#3E1C25;--panel:#2A1018;--accent:#E0697F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C0A0F;--fg:#F6E6E3;--muted:#C9A9AF;--line:#3E1C25;--panel:#2A1018;--accent:#E0697F;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:56px 32px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.brand img{width:56px;height:auto}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1;margin:20px 0 16px;text-wrap:balance}
+h1 em{color:var(--accent)}
+.lede{max-width:62ch;color:var(--muted);font-size:1.05rem;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin:24px 0 0;padding:0;list-style:none;font-size:.85rem}
+.facts li{display:flex;gap:6px}.facts b{font-weight:600}
+nav.jump{display:flex;flex-wrap:wrap;gap:6px;padding-block:20px}
+nav.jump a{color:var(--fg);text-decoration:none;font-size:.82rem;padding:5px 11px;border:1px solid var(--line);border-radius:999px}
+nav.jump a:hover,nav.jump a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.looks{display:grid;gap:64px;padding-block:24px 64px}
+.look{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;scroll-margin-top:16px}
+.look:nth-child(even) figure{order:2}
+figure{margin:0;background:var(--blush);border-radius:4px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.txt{min-width:0}
+.num{margin:0;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.num span{color:var(--muted);font-weight:500;margin-left:8px}
+h2{font-family:var(--display);font-weight:500;font-style:italic;font-size:clamp(2rem,4vw,3rem);line-height:1.05;margin:6px 0 18px}
+dl{margin:0;display:grid;gap:14px}
+dt{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+dd{margin:2px 0 0;max-width:58ch}
+.notes{border-top:1px solid var(--line);padding-block:40px 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.notes h3{font-family:var(--display);font-weight:600;font-size:1.5rem;margin:0 0 8px}
+.notes p,.notes li{color:var(--muted);font-size:.93rem}
+.notes ul{padding-left:18px;margin:0}
+.notes a{color:var(--accent)}
+@media (max-width:760px){.look{grid-template-columns:1fr;gap:20px}.look:nth-child(even) figure{order:0}.looks{gap:48px}header{padding-block:36px 24px}}
+</style>
+
+<header class="wrap">
+  <div class="brand"><img src="/assets/bustd-mark.svg" alt="Bust'd cherry mark"><span>Bust'd &middot; Design ideas &middot; Nov 2026</span></div>
+  <h1>Ten swim tops, <em>made for a full bust</em></h1>
+  <p class="lede">Starting points for Amy's first drop. Each one takes an idea from a designer or bold-print swim label and puts it on a supportive D+ underwired top in Bust'd burgundy, blush and cherry.</p>
+  <ul class="facts">
+    <li><b>Base for all ten:</b> underwired balconette, seamed cups, wide adjustable straps, firm band</li>
+    <li><b>Images:</b> AI product mockups, not real samples</li>
+  </ul>
+</header>
+
+<nav class="wrap jump" aria-label="Jump to a design">
+  <a href="#cherry-pop">Cherry Pop</a><a href="#morello-gingham">Morello Gingham</a><a href="#scallop-sweetheart">Scallop Sweetheart</a><a href="#broderie-blossom">Broderie Blossom</a><a href="#hand-stitched-orchard">Hand-Stitched Orchard</a><a href="#wine-crinkle">Wine Crinkle</a><a href="#pin-up-polka">Pin-Up Polka</a><a href="#cherry-swirl">Cherry Swirl</a><a href="#monogram-jacquard">Monogram Jacquard</a><a href="#golden-ring">Golden Ring</a>
+</nav>
+
+<main class="wrap looks">
+<article class="look" id="cherry-pop">
+  <figure><img src="/lookbook/img/01-cherry-pop.jpg" alt="Cherry Pop swim top mockup" loading="lazy" width="880" height="1100"></figure>
+  <div class="txt">
+    <p class="num">01 <span>All-over print</span></p>
+    <h2>Cherry Pop</h2>
+    <dl>
+      <dt>Inspired by</dt><dd>Budgy Smuggler&#x27;s loud fruit repeats (their strawberry and Pringles collabs) turned into a signature Bust&#x27;d cherry print.</dd>
+      <dt>Why it works on a full bust</dt><dd>A busy small-scale print breaks up the surface, so the eye reads the pattern, not the volume. The wine piping traces the underwire and gives the cup a clean edge.</dd>
+      <dt>Making it</dt><dd>Easiest one to make: a single digital print on standard swim lycra. Could also be the hero print for the whole range.</dd>
+    </dl>
+  </div>
+</article>
+<article class="look" id="morello-gingham">
+  <figure><img src="/lookbook/img/02-morello-gingham.jpg" alt="Morello Gingham swim top mockup" loading="lazy" width="880" height="1100"></figure>
+  <div class="txt">
+    <p class="num">02 <span>Check + charm</span></p>
+    <h2>Morello Gingham</h2>
+    <dl>
+      <dt>Inspired by</dt><dd>Brigitte Bardot-era gingham, the way Solid &amp; Striped and Frankies keep bringing it back each summer.</dd>
+      <dt>Why it works on a full bust</dt><dd>Grid lines bend over the curve and show off the cup shape. The cherry charm sits on the centre gore, which is the firmest point on a D+ top, so it won&#x27;t drag the neckline.</dd>
+      <dt>Making it</dt><dd>Yarn-dyed gingham isn&#x27;t swim-grade. This needs a printed gingham on swim lycra (guess: most mills can do it). Charm must be saltwater-safe plated metal.</dd>
+    </dl>
+  </div>
+</article>
+<article class="look" id="scallop-sweetheart">
+  <figure><img src="/lookbook/img/03-scallop-sweetheart.jpg" alt="Scallop Sweetheart swim top mockup" loading="lazy" width="880" height="1100"></figure>
+  <div class="txt">
+    <p class="num">03 <span>Solid + trim</span></p>
+    <h2>Scallop Sweetheart</h2>
+    <dl>
+      <dt>Inspired by</dt><dd>Marysia&#x27;s scalloped edges, the trim that made a simple solid feel designer.</dd>
+      <dt>Why it works on a full bust</dt><dd>The scallop softens the top of a deep cup and hides the line where breast meets fabric. A solid wine body is the most flattering, least fussy base.</dd>
+      <dt>Making it</dt><dd>Scallop edging is a cut-and-bond finish. Ask makers whether they can laser-cut and bond it, because sewn scallops can roll.</dd>
+    </dl>
+  </div>
+</article>
+<article class="look" id="broderie-blossom">
+  <figure><img src="/lookbook/img/04-broderie-blossom.jpg" alt="Broderie Blossom swim top mockup" loading="lazy" width="880" height="1100"></figure>
+  <div class="txt">
+    <p class="num">04 <span>Eyelet overlay</span></p>
+    <h2>Broderie Blossom</h2>
+    <dl>
+      <dt>Inspired by</dt><dd>Zimmermann&#x27;s broderie anglaise and ruffle-edged resort pieces.</dd>
+      <dt>Why it works on a full bust</dt><dd>The overlay adds a second layer over the cup, which reads as delicate and gives extra coverage. Red lining peeking through ties it to the cherry palette.</dd>
+      <dt>Making it</dt><dd>Cotton broderie stretches out in water. Needs a synthetic swim eyelet over a lined cup. Ruffle should be small so it doesn&#x27;t add bulk on top.</dd>
+    </dl>
+  </div>
+</article>
+<article class="look" id="hand-stitched-orchard">
+  <figure><img src="/lookbook/img/05-hand-stitched-orchard.jpg" alt="Hand-Stitched Orchard swim top mockup" loading="lazy" width="880" height="1100"></figure>
+  <div class="txt">
+    <p class="num">05 <span>Embroidered appliqu&#233;</span></p>
+    <h2>Hand-Stitched Orchard</h2>
+    <dl>
+      <dt>Inspired by</dt><dd>Agua Bendita&#x27;s hand-embroidered appliqu&#233; florals, done as cherry clusters.</dd>
+      <dt>Why it works on a full bust</dt><dd>Placing the embroidery on the upper outer cup draws the eye up and out, which widens the shoulders and balances a full bust.</dd>
+      <dt>Making it</dt><dd>Most premium of the ten. Thread must be chlorine and UV resistant. Embroidery adds cost per unit and suits a limited &#8216;collector&#8217; drop more than core range.</dd>
+    </dl>
+  </div>
+</article>
+<article class="look" id="wine-crinkle">
+  <figure><img src="/lookbook/img/06-wine-crinkle.jpg" alt="Wine Crinkle swim top mockup" loading="lazy" width="880" height="1100"></figure>
+  <div class="txt">
+    <p class="num">06 <span>Textured fabric</span></p>
+    <h2>Wine Crinkle</h2>
+    <dl>
+      <dt>Inspired by</dt><dd>Bond-Eye&#x27;s crinkle fabric, the cult Australian texture.</dd>
+      <dt>Why it works on a full bust</dt><dd>Texture hides seams and lumps and feels luxe in one solid colour. Combined with an underwire it fixes Bond-Eye&#x27;s big weakness for D+: their tops have no real support.</dd>
+      <dt>Making it</dt><dd>Crinkle has a lot of stretch, so the cups need a firm lining or moulded cup underneath. Check that the crinkle survives the cup-moulding heat.</dd>
+    </dl>
+  </div>
+</article>
+<article class="look" id="pin-up-polka">
+  <figure><img src="/lookbook/img/07-pin-up-polka.jpg" alt="Pin-Up Polka swim top mockup" loading="lazy" width="880" height="1100"></figure>
+  <div class="txt">
+    <p class="num">07 <span>Retro halter</span></p>
+    <h2>Pin-Up Polka</h2>
+    <dl>
+      <dt>Inspired by</dt><dd>1950s pin-up swim, as done by D+ specialists like Freya and Curvy Kate.</dd>
+      <dt>Why it works on a full bust</dt><dd>Dual straps (halter plus regular) spread the weight across the neck and shoulders, so neither carries the full load. The bow at the gore is a classic retro finish.</dd>
+      <dt>Making it</dt><dd>Halter-only tops cause neck strain on big busts. Keep the regular straps load-bearing and make the halter optional or detachable.</dd>
+    </dl>
+  </div>
+</article>
+<article class="look" id="cherry-swirl">
+  <figure><img src="/lookbook/img/08-cherry-swirl.jpg" alt="Cherry Swirl swim top mockup" loading="lazy" width="880" height="1100"></figure>
+  <div class="txt">
+    <p class="num">08 <span>Psychedelic print</span></p>
+    <h2>Cherry Swirl</h2>
+    <dl>
+      <dt>Inspired by</dt><dd>Emilio Pucci&#x27;s 1960s marbled swirls, re-coloured in burgundy, cherry and blush.</dd>
+      <dt>Why it works on a full bust</dt><dd>Large flowing curves follow the round shape of the cup, so the print looks intentional at every size from D to H.</dd>
+      <dt>Making it</dt><dd>Placement print: the swirl should be engineered per cup size so the pattern lines up on each cup. Adds pattern-grading work.</dd>
+    </dl>
+  </div>
+</article>
+<article class="look" id="monogram-jacquard">
+  <figure><img src="/lookbook/img/09-monogram-jacquard.jpg" alt="Monogram Jacquard swim top mockup" loading="lazy" width="880" height="1100"></figure>
+  <div class="txt">
+    <p class="num">09 <span>Tonal jacquard</span></p>
+    <h2>Monogram Jacquard</h2>
+    <dl>
+      <dt>Inspired by</dt><dd>Fashion-house monograms (Dior Oblique, Fendi FF) done as a cherry-pair emblem.</dd>
+      <dt>Why it works on a full bust</dt><dd>Tone-on-tone keeps it quiet and elegant, and the subtle pattern adds polish without making the bust look bigger. Gold binding gives a premium edge.</dd>
+      <dt>Making it</dt><dd>Swim jacquard needs a custom-woven fabric with a minimum order (guess: 300 to 1,000 m). Could start as a tonal print and move to jacquard later.</dd>
+    </dl>
+  </div>
+</article>
+<article class="look" id="golden-ring">
+  <figure><img src="/lookbook/img/10-golden-ring.jpg" alt="Golden Ring swim top mockup" loading="lazy" width="880" height="1100"></figure>
+  <div class="txt">
+    <p class="num">10 <span>Ruching + hardware</span></p>
+    <h2>Golden Ring</h2>
+    <dl>
+      <dt>Inspired by</dt><dd>Hunza G and Melissa Odabash ring hardware, plus classic ruched glamour.</dd>
+      <dt>Why it works on a full bust</dt><dd>Ruching gathers fabric toward the centre, which lifts and shapes. The ring sits on the gore, and rings at the strap joins spread the pull across the cup.</dd>
+      <dt>Making it</dt><dd>Gold rings must be swim-grade (plated brass or coated zinc). The centre ring has to be sewn into a rigid gore so it doesn&#x27;t separate the cups.</dd>
+    </dl>
+  </div>
+</article>
+</main>
+
+<section class="wrap notes">
+  <div>
+    <h3>Read these as ideas</h3>
+    <p>The mockups show print, colour and trim. They aren't patterns: proportions, strap widths and cup depth will change once a maker grades real sizes. Fabric and cost notes marked "guess" haven't been checked with a supplier yet.</p>
+  </div>
+  <div>
+    <h3>Easy wins vs statement pieces</h3>
+    <ul>
+      <li><b>Cheapest to make:</b> Cherry Pop, Morello Gingham, Cherry Swirl, Wine Crinkle (one fabric, one print).</li>
+      <li><b>Mid:</b> Scallop Sweetheart, Golden Ring, Pin-Up Polka (trims or hardware).</li>
+      <li><b>Premium:</b> Hand-Stitched Orchard, Broderie Blossom, Monogram Jacquard (embroidery, overlay or custom weave).</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Labels we looked at</h3>
+    <p>Budgy Smuggler (fruit prints and collabs), Zimmermann, Agua Bendita, Bond-Eye, Marysia, Solid &amp; Striped, Frankies, Emilio Pucci, Hunza G, Melissa Odabash, plus D+ specialists Freya, Panache and Curvy Kate.</p>
+  </div>
+</section>
+<!-- site-tabs: added by sync.sh, do not edit inside the page -->
+<style>
+.site-tabs{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:9999;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(90,21,38,.92);border:1px solid rgba(242,222,219,.35);box-shadow:0 6px 24px rgba(78,17,33,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:600 12px/1 "Manrope",system-ui,sans-serif;letter-spacing:.04em}
+.site-tabs a{color:#F2DEDB;text-decoration:none;padding:9px 13px;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s}
+.site-tabs a:hover{background:rgba(242,222,219,.14)}
+.site-tabs a[aria-current="page"]{background:#F2DEDB;color:#5A1526}
+.site-tabs a:focus-visible{outline:2px solid #F2DEDB;outline-offset:2px}
+</style>
+<nav class="site-tabs" aria-label="Site pages">
+  <a href="/" data-tab="home">Coming soon</a>
+  <a href="/lookbook" data-tab="lookbook">Lookbook</a>
+  <a href="/logo" data-tab="logo">Logo system</a>
+</nav>
+<script>
+(function(){var p=location.pathname.replace(/\/+$/,'');var cur=p.indexOf('/logo')===0?'logo':p.indexOf('/lookbook')===0?'lookbook':'home';var a=document.querySelector('.site-tabs a[data-tab="'+cur+'"]');if(a)a.setAttribute('aria-current','page');})();
+</script>
+<!-- /site-tabs -->

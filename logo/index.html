@@ -224,17 +224,18 @@ brand/logo/png/*.png                   main lockups, transparent background, pri
 </script>
 <!-- site-tabs: added by sync.sh, do not edit inside the page -->
 <style>
-.site-tabs{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:9999;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(90,21,38,.92);box-shadow:0 6px 24px rgba(78,17,33,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:600 12px/1 "Manrope",system-ui,sans-serif;letter-spacing:.04em}
-.site-tabs a{color:#F2DEDB;text-decoration:none;padding:9px 14px;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s}
+.site-tabs{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);z-index:9999;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(90,21,38,.92);border:1px solid rgba(242,222,219,.35);box-shadow:0 6px 24px rgba(78,17,33,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:600 12px/1 "Manrope",system-ui,sans-serif;letter-spacing:.04em}
+.site-tabs a{color:#F2DEDB;text-decoration:none;padding:9px 13px;border-radius:999px;white-space:nowrap;transition:background .25s,color .25s}
 .site-tabs a:hover{background:rgba(242,222,219,.14)}
 .site-tabs a[aria-current="page"]{background:#F2DEDB;color:#5A1526}
 .site-tabs a:focus-visible{outline:2px solid #F2DEDB;outline-offset:2px}
 </style>
 <nav class="site-tabs" aria-label="Site pages">
   <a href="/" data-tab="home">Coming soon</a>
+  <a href="/lookbook" data-tab="lookbook">Lookbook</a>
   <a href="/logo" data-tab="logo">Logo system</a>
 </nav>
 <script>
-(function(){var p=location.pathname.replace(/\/+$/,'');var cur=p.indexOf('/logo')===0?'logo':'home';var a=document.querySelector('.site-tabs a[data-tab="'+cur+'"]');if(a)a.setAttribute('aria-current','page');})();
+(function(){var p=location.pathname.replace(/\/+$/,'');var cur=p.indexOf('/logo')===0?'logo':p.indexOf('/lookbook')===0?'lookbook':'home';var a=document.querySelector('.site-tabs a[data-tab="'+cur+'"]');if(a)a.setAttribute('aria-current','page');})();
 </script>
 <!-- /site-tabs -->

@@ -1,14 +1,18 @@
 #!/bin/sh
 # Copy the latest pages and logo files from the project's brand folder into this repo,
 # then add the "Coming soon / Logo system" tab switcher to both pages.
-# Usage: ./sync.sh [/path/to/brand]
+# Usage: ./sync.sh [/path/to/brand] [/path/to/lookbook]
 set -e
 B=${1:-/mnt/project-files/brand}
 cd "$(dirname "$0")"
 cp "$B/bustd-coming-soon.html" index.html
 cp "$B/bustd-logo-system.html" logo/index.html
 cp "$B"/logo/*.svg assets/ && cp "$B"/logo/png/*.png assets/
-python3 - index.html logo/index.html <<'PY'
+L=${2:-$(dirname "$B")/designs/lookbook}
+mkdir -p lookbook/img
+cp "$L/bustd-lookbook.html" lookbook/index.html
+cp "$L"/img/*.jpg lookbook/img/
+python3 - index.html logo/index.html lookbook/index.html <<'PY'
 import sys, re
 tabs = open('partials/site-tabs.html').read()
 for f in sys.argv[1:]:
@@ -24,10 +28,8 @@ for f in sys.argv[1:]:
         if 'rel="icon"' not in s:
             head += '<link rel="icon" href="/assets/bustd-mark.svg" type="image/svg+xml">\n'
         s = head + s
-    # Skip the switcher on a page that already links to the logo system in its own nav.
-    if not (f == 'index.html' and 'href="/logo"' in s):
-        i = s.rfind('</body>')
-        s = s[:i] + tabs + s[i:] if i != -1 else s + tabs
+    i = s.rfind('</body>')
+    s = s[:i] + tabs + s[i:] if i != -1 else s + tabs
     open(f, 'w').write(s)
 PY
 echo "Synced. Commit and push to publish."
