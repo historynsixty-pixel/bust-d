@@ -1,0 +1,777 @@
+<title>Bust'd Coming Soon</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Lobster+Two:ital,wght@1,700&family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: one long scroll in pinned "scenes". Glossy cherries hang through the giant wordmark, then one cherry swells
+   into the wine manifesto; a two-circle overlap states the positioning; a 3D ring of cup sizes; a pinned Drop 1 stage
+   where the product, colour and callouts change per top; a fanned hand of fit details; then the waitlist.
+   Committed brand look (blush, wine, cherry) for both host themes. */
+:root{
+  --blush:#F2DEDB; --blush-2:#E7C3BF; --wine:#4E1121; --wine-2:#6B1A2E; --cherry:#B1243F; --cream:#FBF4EF; --butter:#F3E2B3; --ink:#26080F; --pink:#FF9BAE; --muted:#6d3f4a;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --script:"Lobster Two","Brush Script MT",cursive;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --gut-l:max(16px,env(safe-area-inset-left,0px)); --gut-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.in{padding-left:var(--gut-l);padding-right:var(--gut-r);max-width:1240px;margin:0 auto}
+a{color:inherit}
+h2,h3,h4,p{margin:0}
+.label{font:500 11.5px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+svg.mark{overflow:visible;stroke-width:3.2;aspect-ratio:208/160;height:auto;display:block}
+.mk-d,svg.mark .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.mk-f,svg.mark .f{fill:currentColor}
+.h2{font-family:var(--display);font-weight:500;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(34px,5.2vw,72px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.h2 em,.statement em,.wait em{font-style:italic;font-weight:400}
+.mask{display:block;overflow:hidden;padding-block:.1em;margin-block:-.1em}
+.mask>span{display:block}
+:focus-visible{outline:2px solid var(--cherry);outline-offset:3px}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px;padding-left:var(--gut-l);padding-right:var(--gut-r);display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--wine);pointer-events:none;transition:color .5s var(--ease)}
+.nav>*{pointer-events:auto}
+.nav .logo{display:flex;align-items:center;gap:8px;font:700 italic 24px/1 var(--script);text-decoration:none}
+.nav .logo svg{width:38px}
+.nav .mid{opacity:.75}
+.pill{font:800 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:12px 17px;border-radius:999px;background:var(--wine);color:var(--blush);text-decoration:none;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:background-color .5s var(--ease),color .5s var(--ease),transform .4s var(--ease)}
+.pill:hover{transform:translateY(-2px)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--pink);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,155,174,.9)}70%{box-shadow:0 0 0 8px rgba(255,155,174,0)}100%{box-shadow:0 0 0 0 rgba(255,155,174,0)}}
+.nav.on-dark{color:var(--blush)}
+.nav.on-dark .pill{background:var(--blush);color:var(--wine)}
+.nav.on-dark .pill .dot{background:var(--cherry)}
+
+/* hero */
+.hero-wrap{position:relative;margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.hero{position:relative;background:var(--blush);color:var(--wine)}
+.hero-in{padding-top:calc(env(safe-area-inset-top,0px) + 96px);padding-bottom:36px;padding-left:max(var(--gut-l),3.4vw);padding-right:max(var(--gut-r),3.4vw);max-width:1520px;margin:0 auto;display:grid;gap:clamp(90px,16vw,220px)}
+.giant{position:relative;display:grid;justify-items:center;align-items:center;font-size:var(--fs,21vw);margin-top:clamp(70px,12vw,170px)}
+.word{grid-area:1/1;font-family:var(--display);font-weight:900;font-variation-settings:"SOFT" 100,"opsz" 144;line-height:.8;letter-spacing:-.05em;white-space:nowrap;display:inline-flex;align-items:baseline;position:relative;z-index:1}
+.word .l{display:inline-block}
+.word .l>i{display:inline-block;font-style:normal}
+.word .la{color:var(--cherry)}
+.word.front{z-index:3;pointer-events:none}
+.word.front .hid{visibility:hidden}
+.cherries{position:absolute;z-index:2;left:50%;top:50%;width:min(var(--cw,46%),56vh);transform:translate(-47%,-45%)}
+.swing{transform-origin:51.5% 10.3%;cursor:grab;touch-action:pan-y}
+.cher{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 26px 26px rgba(60,8,24,.3))}
+.hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;position:relative;z-index:4}
+.hero-foot p{max-width:34ch;font-size:clamp(17px,1.5vw,20px);line-height:1.45}
+.hero-foot .meta{display:grid;gap:10px;justify-items:end}
+.scroll-cue{display:inline-flex;align-items:center;gap:10px}
+.scroll-cue i{width:1px;height:34px;background:currentColor;display:block;transform-origin:top;animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.blot{display:none}
+.statement{background:var(--wine);color:var(--blush);padding-block:clamp(80px,12vw,150px) 0;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.statement .st-in{max-width:1208px;margin:0 auto;display:grid;gap:22px}
+.statement .label{color:var(--pink)}
+.statement h2{font-family:var(--display);font-weight:400;font-variation-settings:"SOFT" 60,"opsz" 144;font-size:clamp(38px,6.6vw,104px);line-height:1;letter-spacing:-.03em;max-width:15ch;text-wrap:balance}
+.statement h2 em{color:var(--pink)}
+.statement .w{display:inline-block}
+/* pinned variant (JS adds .motion on <html>) */
+.motion .hero-wrap{height:330vh}
+.motion .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden;overflow:clip}
+.motion .hero-in{height:100%;grid-template-rows:1fr auto;gap:0}
+.motion .giant{margin-top:0;align-self:center}
+.motion .blot{display:block;position:absolute;z-index:5;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:var(--cherry);transform:scale(0);pointer-events:none}
+.motion .statement{position:absolute;inset:0;z-index:6;background:transparent;display:grid;place-items:center;padding-block:90px 40px;pointer-events:none}
+.motion .statement .st-in{justify-items:center;text-align:center;width:100%}
+
+/* manifesto */
+.mani{background:var(--wine);color:var(--blush);padding-block:clamp(48px,7vw,90px) clamp(110px,14vw,190px)}
+.mani .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 64px;align-items:end;padding-bottom:clamp(64px,9vw,120px);border-bottom:1px solid rgba(242,222,219,.18)}
+.mani .row p{opacity:.86;max-width:46ch;font-size:clamp(16px,1.35vw,19px)}
+.stats{display:flex;flex-wrap:wrap;gap:40px}
+.stats div{display:grid;gap:4px}
+.stats b{font:400 italic clamp(48px,6vw,84px)/.9 var(--display);color:var(--pink);font-variant-numeric:tabular-nums}
+.stats span{opacity:.8}
+.venn{padding-top:clamp(64px,9vw,120px);display:grid;gap:18px;justify-items:center}
+.venn .h2{text-align:center;max-width:17ch}
+.venn .h2 em{color:var(--pink)}
+.venn svg{width:min(880px,100%);height:auto;display:block;overflow:visible;margin-top:10px}
+.vring{fill:none;stroke:var(--blush);stroke-width:1.5;opacity:.7}
+.vfill{fill:var(--cherry)}
+.vmark{color:var(--blush);stroke-width:3.2}
+.venn-cap{width:min(880px,100%);display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start;text-align:center}
+.venn-cap span{opacity:.8;font-size:clamp(12px,1.2vw,15px);line-height:1.35;text-wrap:balance}
+.venn-cap b{font:700 italic clamp(20px,2.4vw,30px)/1 var(--script);color:var(--pink);padding-inline:6px}
+
+/* sheets: each light section slides over the last with a rounded top */
+.sheet{position:relative;border-radius:clamp(22px,3.4vw,44px) clamp(22px,3.4vw,44px) 0 0;margin-top:calc(-1 * clamp(22px,3.4vw,44px))}
+
+/* ring */
+.ring-sec{background:var(--cream);color:var(--wine);padding-block:clamp(84px,10vw,150px) clamp(96px,11vw,160px);overflow:hidden}
+.head{display:grid;gap:16px;text-align:center;justify-items:center}
+.head .label{color:var(--cherry)}
+.head p{max-width:50ch;color:var(--muted)}
+.stage3d{height:clamp(330px,42vw,540px);perspective:1400px;display:grid;place-items:center;margin-top:24px;--r:clamp(176px,23vw,320px);cursor:grab;touch-action:pan-y;user-select:none}
+.stage3d:active{cursor:grabbing}
+.ring{position:relative;width:clamp(124px,14vw,186px);aspect-ratio:3/4;transform-style:preserve-3d;transform:rotateX(-10deg) rotateY(18deg)}
+.cupc{position:absolute;inset:0;border-radius:16px;display:grid;align-content:space-between;padding:14px;transform:rotateY(calc(var(--i) * 45deg)) translateZ(var(--r));backface-visibility:hidden;box-shadow:0 34px 60px -30px rgba(78,17,33,.5)}
+.cupc b{font:800 clamp(46px,5.2vw,78px)/.9 var(--display);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.04em}
+.cupc small{font:500 10px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.cupc svg{width:46%;justify-self:end}
+.cupc:nth-child(4n+1){background:var(--wine);color:var(--blush)}
+.cupc:nth-child(4n+2){background:var(--blush);color:var(--wine)}
+.cupc:nth-child(4n+3){background:var(--cherry);color:var(--cream)}
+.cupc:nth-child(4n+4){background:var(--butter);color:var(--wine)}
+.note{text-align:center;font:400 11.5px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted)}
+
+/* drop 1 */
+.drop{background:var(--blush);color:var(--wine)}
+.drop-intro{padding-block:clamp(84px,10vw,140px) clamp(40px,5vw,64px);display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:end}
+.drop-intro .lhs{display:grid;gap:16px}
+.drop-intro .label{color:var(--cherry)}
+.drop-intro p{max-width:40ch;color:var(--muted)}
+.drop-stage{position:relative;background:var(--blush)}
+.bra{padding-left:max(var(--gut-l),calc((100% - 1208px) / 2));padding-right:max(var(--gut-r),calc((100% - 1208px) / 2));display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);align-items:center;padding-block:clamp(48px,7vw,90px);border-top:1px solid rgba(78,17,33,.14)}
+.bra .copy{display:grid;gap:16px;min-width:0;justify-items:start}
+.bra .num{font:400 italic clamp(60px,8vw,120px)/.8 var(--display);opacity:.2;letter-spacing:-.04em}
+.bra .style{color:var(--cherry)}
+.bra h3{font:500 clamp(40px,5.6vw,84px)/.92 var(--display);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.035em}
+.bra .desc{max-width:38ch}
+.bra ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.bra li{font:500 11.5px/1 var(--mono);letter-spacing:.06em;padding:8px 12px;border:1px solid rgba(78,17,33,.35);border-radius:999px}
+.colour{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.swatches{display:flex;gap:8px}
+.sw{width:26px;height:26px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),0 0 0 2px rgba(255,255,255,.7);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.sw:hover{transform:scale(1.1)}
+.sw[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),0 0 0 2px rgba(255,255,255,.9),0 0 0 4px var(--wine)}
+.cname{font:500 11.5px/1 var(--mono);letter-spacing:.06em}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:4px}
+.price{font:600 17px var(--body)}
+.ph{font:400 11px/1.4 var(--mono);letter-spacing:.06em;opacity:.7}
+.art{position:relative;display:grid;place-items:center;min-width:0}
+.art .disc{position:absolute;width:74%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.85),rgba(255,255,255,.25) 62%,rgba(255,255,255,0) 72%)}
+.art-move{position:relative;width:100%;max-width:740px;aspect-ratio:600/430}
+.art-move svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg.top{filter:drop-shadow(0 22px 22px rgba(78,17,33,.22))}
+.fab{fill:var(--fab)} .trim{fill:var(--trim)} .trim-s{fill:none;stroke:var(--trim);stroke-linecap:round;stroke-linejoin:round}
+.seam{fill:none;stroke:rgba(0,0,0,.28);stroke-width:1.4;stroke-linecap:round}
+.stitch{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1.3;stroke-dasharray:5 5;stroke-linecap:round}
+.gold{fill:none;stroke:url(#gGold)}
+.calls path{fill:none;stroke:var(--wine);stroke-width:1.2;opacity:.6}
+.calls circle{fill:var(--cream);stroke:var(--wine);stroke-width:1.6}
+.chip{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);transform:translate(-50%,-50%);font:500 11px/1 var(--mono);letter-spacing:.06em;white-space:nowrap;padding:8px 11px;border-radius:8px;background:rgba(255,255,255,.82);color:var(--wine);box-shadow:0 10px 24px -12px rgba(78,17,33,.45),inset 0 0 0 1px rgba(78,17,33,.1)}
+.drop-ui{display:none}
+.motion .drop-wrap{height:calc(100vh + 300vh);height:calc(100svh + 300vh)}
+.motion .drop-stage{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;overflow:clip}
+.motion .bra{position:absolute;inset:0;border:0;padding-top:96px;padding-bottom:92px;align-content:center}
+.motion .drop-ui{display:flex;position:absolute;left:max(var(--gut-l),calc((100% - 1208px) / 2));right:max(var(--gut-r),calc((100% - 1208px) / 2));bottom:calc(22px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:end;gap:16px;z-index:5}
+.tabs{display:flex;gap:10px}
+.tab{background:none;border:0;padding:0;cursor:pointer;color:inherit;display:grid;gap:9px;text-align:left;width:clamp(64px,13vw,190px);opacity:.5;transition:opacity .4s var(--ease)}
+.tab.on{opacity:1}
+.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab i{height:2px;background:rgba(78,17,33,.2);display:block;border-radius:2px;overflow:hidden}
+.tab i b{display:block;height:100%;background:var(--wine);transform:scaleX(0);transform-origin:left}
+
+/* fit details fan */
+.feat{background:var(--cream);color:var(--wine);padding-block:clamp(84px,10vw,150px) clamp(60px,8vw,110px);overflow:hidden}
+.fan{position:relative;height:clamp(420px,50vw,600px);margin-top:44px}
+.fcard{position:absolute;left:50%;bottom:clamp(96px,11vw,150px);width:clamp(170px,19vw,244px);aspect-ratio:3/4;margin-left:calc(clamp(170px,19vw,244px) / -2);transform-origin:50% 380%;transform:rotate(calc(var(--k) * 13.5deg))}
+.fin{height:100%;border-radius:18px;padding:18px;display:grid;align-content:space-between;box-shadow:0 30px 60px -30px rgba(78,17,33,.5);transition:transform .5s var(--ease)}
+.fcard:hover .fin{transform:translateY(-22px)}
+.fin h4{font:500 clamp(20px,2vw,27px)/1.05 var(--display);letter-spacing:-.02em;margin-bottom:6px}
+.fin p{font-size:13px;line-height:1.4}
+.fin .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.25)}
+.fin .ic svg{width:26px}
+.fcard:nth-child(1) .fin{background:var(--butter)}
+.fcard:nth-child(2) .fin{background:var(--blush-2)}
+.fcard:nth-child(3) .fin{background:var(--wine);color:var(--blush)}
+.fcard:nth-child(4) .fin{background:var(--cherry);color:var(--cream)}
+.fcard:nth-child(5) .fin{background:var(--blush)}
+
+/* marquee */
+.marquee{background:var(--cherry);color:var(--cream);padding-block:22px;overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-flex;width:max-content}
+.marquee .t{display:inline-flex;gap:36px;align-items:center;font:500 italic clamp(30px,4.4vw,60px)/1 var(--display);letter-spacing:-.02em;padding-right:36px}
+.marquee svg{width:1.4em;color:var(--blush);flex:none}
+
+/* waitlist */
+.wait{background:var(--wine);color:var(--blush);padding-block:clamp(96px,12vw,170px);position:relative;overflow:hidden}
+.wait .in{display:grid;gap:28px;justify-items:center;text-align:center;position:relative}
+.wait h2{font-family:var(--display);font-weight:500;font-variation-settings:"SOFT" 100,"opsz" 144;line-height:.96;letter-spacing:-.035em;font-size:clamp(46px,8.4vw,128px);max-width:11ch;text-wrap:balance}
+.wait h2 em{color:var(--pink)}
+.wait p{max-width:46ch;opacity:.86}
+.wait-mark{width:min(170px,38vw);color:var(--blush)}
+.drift{position:absolute;color:var(--blush);opacity:.09;pointer-events:none}
+.drift.a{width:clamp(180px,26vw,380px);left:-4%;top:12%}
+.drift.b{width:clamp(140px,20vw,300px);right:-3%;bottom:10%}
+form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:min(540px,100%)}
+form label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input[type=email]{flex:1 1 240px;min-width:0;font:500 16px var(--body);padding:17px 22px;border-radius:999px;border:1px solid rgba(242,222,219,.4);background:rgba(255,255,255,.06);color:var(--blush)}
+input[type=email]::placeholder{color:rgba(242,222,219,.6)}
+input[type=email]:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.btn{font:800 13px var(--body);letter-spacing:.14em;text-transform:uppercase;padding:17px 28px;border-radius:999px;border:0;background:var(--blush);color:var(--wine);cursor:pointer;transition:transform .4s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline-color:var(--pink)}
+.status{font-size:14px;min-height:1.5em}
+.ig{font-weight:700;text-underline-offset:4px}
+.small-note{font:400 11.5px/1.4 var(--mono);letter-spacing:.06em;opacity:.6}
+footer{background:var(--ink);color:var(--blush);overflow:hidden}
+footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:13px;padding-block:28px 0}
+.foot-giant{font:700 italic clamp(96px,25vw,420px)/.9 var(--script);color:var(--wine-2);text-align:center;white-space:nowrap;margin-bottom:-.16em;padding-top:.12em;user-select:none}
+
+@media (max-width:760px){
+  :root{--cw:74%}
+  .nav .mid{display:none}
+  .hero-foot .meta{justify-items:start}
+  .mani .row{grid-template-columns:1fr}
+  .bra{grid-template-columns:1fr}
+  .bra .art{order:-1;width:min(440px,100%);justify-self:center}
+  .bra .num,.chip,.calls{display:none}
+  .motion .bra{padding-top:calc(env(safe-area-inset-top,0px) + 78px);padding-bottom:74px;gap:10px;align-content:start}
+  .motion .bra .art{width:min(330px,84%)}
+  .motion .bra .desc{display:none}
+  .motion .bra .copy{gap:11px}
+  .tab span em{display:none}
+  .fan{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+  .fcard{position:static;margin:0;width:auto;aspect-ratio:auto;transform:none!important}
+  .fin{min-height:190px;gap:18px}
+  .fcard:hover .fin{transform:none}
+  .fcard:first-child{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<!-- shared drawings: the line-art mark, and the shading used on the example tops -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="mk" viewBox="-4 0 208 160">
+      <g class="stems"><path class="mk-d" d="M100 14 C98 38 80 62 72 84"/><path class="mk-d" d="M100 14 C103 40 120 62 128 84"/></g>
+<g class="leaf"><path class="mk-d" d="M101 18 C118 4 152 4 176 16 C158 30 122 32 101 18 Z"/><path class="mk-d" d="M108 18 C130 16 152 15 170 16" stroke-width="1.5"/></g>
+<g class="cup cup-l"><path class="mk-d" d="M72 84 C62 78 48 82 44 96 C40 112 52 128 74 132 C90 134 99 124 98 112 C97 98 86 86 72 84 Z"/>
+<ellipse class="mk-f" cx="57" cy="98" rx="6.5" ry="3.8" transform="rotate(-20 57 98)"/><circle class="mk-f" cx="67" cy="94" r="2.2"/>
+<path class="mk-d" d="M38 90 C28 104 26 124 34 138 C44 152 70 156 98 146" stroke-width="3.4"/>
+<path class="mk-d" d="M44 92 C36 106 34 122 40 134 C50 146 72 150 96 141" stroke-width="2"/>
+<path class="mk-d" d="M40 90 C38 80 40 70 46 60 C50 70 56 80 62 84" stroke-width="2.6"/>
+<circle class="mk-d" cx="38" cy="90" r="3.2" stroke-width="2"/>
+<path class="mk-d" d="M31 132 C24 136 20 142 16 150 M31 132 C26 140 25 146 24 154" stroke-width="2"/>
+<path class="mk-d" d="M99 143 C88 146 74 150 60 150 M99 141 C90 139 78 139 66 141" stroke-width="1.6"/>
+</g>
+<g class="cup cup-r"><g transform="translate(200 0) scale(-1 1)"><path class="mk-d" d="M72 84 C62 78 48 82 44 96 C40 112 52 128 74 132 C90 134 99 124 98 112 C97 98 86 86 72 84 Z"/>
+<ellipse class="mk-f" cx="57" cy="98" rx="6.5" ry="3.8" transform="rotate(-20 57 98)"/><circle class="mk-f" cx="67" cy="94" r="2.2"/>
+<path class="mk-d" d="M38 90 C28 104 26 124 34 138 C44 152 70 156 98 146" stroke-width="3.4"/>
+<path class="mk-d" d="M44 92 C36 106 34 122 40 134 C50 146 72 150 96 141" stroke-width="2"/>
+<path class="mk-d" d="M40 90 C38 80 40 70 46 60 C50 70 56 80 62 84" stroke-width="2.6"/>
+<circle class="mk-d" cx="38" cy="90" r="3.2" stroke-width="2"/>
+<path class="mk-d" d="M31 132 C24 136 20 142 16 150 M31 132 C26 140 25 146 24 154" stroke-width="2"/>
+<path class="mk-d" d="M99 143 C88 146 74 150 60 150 M99 141 C90 139 78 139 66 141" stroke-width="1.6"/>
+</g></g>
+<g class="ties"><path class="mk-d" d="M95 140 C98 137 102 137 105 140 C102 143 98 143 95 140 Z" stroke-width="1.8"/></g>
+    </symbol>
+    <radialGradient id="gCup" cx=".5" cy=".36" r=".72"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".42" stop-color="#fff" stop-opacity=".06"/><stop offset=".7" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".36"/></radialGradient>
+    <linearGradient id="gFlat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DFA6"/><stop offset=".5" stop-color="#C99A4B"/><stop offset="1" stop-color="#8C6427"/></linearGradient>
+    <radialGradient id="gShadow"><stop offset="0" stop-color="#4E1121" stop-opacity=".3"/><stop offset="1" stop-color="#4E1121" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#top" aria-label="Bust'd home"><svg class="mark" aria-hidden="true"><use href="#mk"/></svg><span>Bust'D</span></a>
+  <span class="label mid">Drop 1 · Coming soon</span>
+  <a class="pill" href="#waitlist"><span class="dot" aria-hidden="true"></span>Join the list</a>
+</nav>
+
+<div class="hero-wrap" id="top">
+<header class="hero">
+  <div class="hero-in">
+    <div class="giant" aria-label="Bust'D">
+      <div class="word back" aria-hidden="true"><span class="l lB"><i>B</i></span><span class="l lu"><i>u</i></span><span class="l ls"><i>s</i></span><span class="l lt"><i>t</i></span><span class="l la"><i>'</i></span><span class="l lD"><i>D</i></span></div>
+      <div class="cherries" aria-hidden="true"><div class="ch-scroll"><div class="ch-intro"><div class="swing">
+        <svg class="cher" viewBox="0 -20 520 620">
+          <defs>
+            <radialGradient id="cgBody" cx=".36" cy=".28" r=".9"><stop offset="0" stop-color="#FF6B7D"/><stop offset=".2" stop-color="#E3304C"/><stop offset=".58" stop-color="#A5183A"/><stop offset="1" stop-color="#560A1E"/></radialGradient>
+            <radialGradient id="cgRim" cx=".8" cy=".88" r=".5"><stop offset="0" stop-color="#FF6F8B" stop-opacity=".34"/><stop offset="1" stop-color="#FF6F8B" stop-opacity="0"/></radialGradient>
+            <radialGradient id="cgSpec"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <radialGradient id="cgDimple"><stop offset="0" stop-color="#3A0513" stop-opacity=".85"/><stop offset="1" stop-color="#3A0513" stop-opacity="0"/></radialGradient>
+            <linearGradient id="cgStem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#86A35A"/><stop offset="1" stop-color="#42592A"/></linearGradient>
+            <linearGradient id="cgLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BBB66"/><stop offset="1" stop-color="#3F5E2B"/></linearGradient>
+            <g id="cherryBody">
+              <path d="M0 -84 C38 -108 100 -78 100 -6 C100 56 54 100 0 100 C-54 100 -100 56 -100 -6 C-100 -78 -38 -108 0 -84Z" fill="url(#cgBody)"/>
+              <path d="M0 -84 C38 -108 100 -78 100 -6 C100 56 54 100 0 100 C-54 100 -100 56 -100 -6 C-100 -78 -38 -108 0 -84Z" fill="url(#cgRim)"/>
+              <ellipse cx="0" cy="-80" rx="36" ry="14" fill="url(#cgDimple)"/>
+              <ellipse cx="-42" cy="-40" rx="32" ry="18" transform="rotate(-38 -42 -40)" fill="url(#cgSpec)"/>
+              <ellipse cx="-66" cy="8" rx="5" ry="15" transform="rotate(14 -66 8)" fill="#fff" opacity=".22"/>
+              <path d="M0 -79 C-22 -44 -56 2 -74 42 Q0 78 74 42 C56 2 22 -44 0 -79Z" fill="#FBE6E2"/>
+              <path d="M0 -79 C-22 -44 -56 2 -74 42 Q0 78 74 42 C56 2 22 -44 0 -79Z" fill="url(#cgCup)"/>
+              <path d="M-52 46 q4 -16 12 -28 M-26 55 q2 -18 7 -32 M0 58 q0 -18 0 -34 M26 55 q-2 -18 -7 -32 M52 46 q-4 -16 -12 -28" fill="none" stroke="#4E1121" stroke-width="1.2" stroke-linecap="round" opacity=".22"/>
+              <path d="M0 -79 C-22 -44 -56 2 -74 42 Q0 78 74 42 C56 2 22 -44 0 -79Z" fill="none" stroke="#4E1121" stroke-width="3.4" stroke-linejoin="round"/>
+            </g>
+            <radialGradient id="cgCup" cx=".42" cy=".5" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#7A1B33" stop-opacity=".42"/></radialGradient>
+          </defs>
+          <path d="M276 40 C312 -6 402 -8 456 26 C412 68 320 72 276 40Z" fill="url(#cgLeaf)"/>
+          <path d="M282 40 C332 27 392 22 448 27 M318 33 C326 22 336 14 348 9 M356 28 C366 18 378 12 392 9 M330 34 C340 44 352 50 366 53 M372 30 C384 40 396 44 410 45" fill="none" stroke="#2F4A20" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+          <path d="M268 44 C262 150 205 250 146 348" fill="none" stroke="url(#cgStem)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M268 44 C286 160 345 265 382 358" fill="none" stroke="url(#cgStem)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M265 60 C258 152 204 248 148 340" fill="none" stroke="#C8DD9A" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+          <path d="M254 42 Q268 24 284 38 Q282 54 268 54 Q256 54 254 42Z" fill="#4A3A22"/>
+          <use href="#cherryBody" transform="translate(140 442) scale(1.18)"/>
+          <use href="#cherryBody" transform="translate(385 454) scale(1.22)"/>
+          <g fill="none" stroke="#4E1121" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M227 492 C240 496 250 498 262 499 C274 500 284 502 295 505"/>
+            <path d="M262 499 C250 484 236 488 241 500 C245 510 256 506 262 499 C270 488 286 488 284 500 C282 511 270 508 262 499"/>
+            <path d="M262 499 C258 512 252 522 244 530 M262 499 C267 513 274 523 283 530"/>
+            <path d="M53 492 C36 494 20 500 6 510"/>
+            <path d="M22 500 C14 488 2 490 4 499 C6 507 16 506 22 500 C16 512 8 520 -2 524"/>
+            <path d="M475 505 C492 507 506 512 518 521"/>
+            <path d="M503 512 C510 500 522 502 521 511 C519 519 509 518 503 512 C509 524 518 531 528 534"/>
+          </g>
+          <circle cx="262" cy="499" r="4.5" fill="#4E1121"/>
+        </svg>
+      </div></div></div></div>
+      <div class="word front" aria-hidden="true"><span class="l lB hid"><i>B</i></span><span class="l lu"><i>u</i></span><span class="l ls hid"><i>s</i></span><span class="l lt hid"><i>t</i></span><span class="l la hid"><i>'</i></span><span class="l lD"><i>D</i></span></div>
+    </div>
+    <div class="hero-foot">
+      <p>Swimwear for a fuller bust. Real support, cut by cup size, in prints you'll want to be seen in.</p>
+      <div class="meta"><span class="label">Sydney · @bustdwear</span><span class="scroll-cue label"><i></i>Scroll</span></div>
+    </div>
+  </div>
+  <div class="blot" aria-hidden="true"></div>
+  <section class="statement" aria-labelledby="mani-h">
+    <div class="st-in">
+      <span class="label">Why Bust'd</span>
+      <h2 id="mani-h" data-words>Most swimwear stops at a D cup. <em>That's where we start.</em></h2>
+    </div>
+  </section>
+</header>
+</div>
+
+<section class="mani" data-nav="dark" aria-label="What Bust'd is for">
+  <div class="in">
+    <div class="row">
+      <p data-rise>Too many bikinis are sized small, medium, large and hope for the best. Bust'd is built the way a good bra is: by band and cup, with structure where it counts, and nothing that looks like it's trying to hide you.</p>
+      <div class="stats" aria-label="Placeholder figures" data-rise>
+        <div><b data-count="8">8</b><span class="label">Cup sizes, D to H</span></div>
+        <div><b data-count="3">3</b><span class="label">Styles in Drop 1</span></div>
+      </div>
+    </div>
+    <div class="venn">
+      <span class="label" style="color:var(--pink)">The gap</span>
+      <h2 class="h2"><span class="mask"><span>Cute or supportive. <em>Why pick?</em></span></span></h2>
+      <svg viewBox="0 0 1000 400" aria-hidden="true">
+        <defs><clipPath id="vclip"><circle class="va" cx="395" cy="200" r="180"/></clipPath></defs>
+        <circle class="vb vfill" cx="605" cy="200" r="180" clip-path="url(#vclip)"/>
+        <circle class="va vring" cx="395" cy="200" r="180"/>
+        <circle class="vb vring" cx="605" cy="200" r="180"/>
+        <use class="vmark" href="#mk" x="455" y="165" width="90" height="69"/>
+      </svg>
+      <div class="venn-cap"><span>The swimwear you'd pick for the print</span><b>Bust'd</b><span>The swimwear you'd pick for the support</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ring-sec sheet" data-nav="light" aria-labelledby="ring-h">
+  <div class="in">
+    <div class="head"><span class="label">The size run</span><h2 class="h2" id="ring-h"><span class="mask"><span>Find your cup, not your "size."</span></span></h2><p data-rise>Every Bust'd top is cut by cup. Scroll or drag to spin the range.</p></div>
+  </div>
+  <div class="stage3d" id="stage3d"><div class="ring" id="ring"></div></div>
+  <p class="note in">Placeholder range. Amy will confirm the final cup and band sizes.</p>
+</section>
+
+<section class="drop sheet" id="drop" data-nav="light" aria-labelledby="drop-h">
+  <div class="in drop-intro">
+    <div class="lhs"><span class="label">Drop 1 · Three tops</span><h2 class="h2" id="drop-h"><span class="mask"><span>Picked from the cherry tree.</span></span></h2></div>
+    <p data-rise>Three styles to start, each named after a cherry. These are example designs to show the layout. Amy's real pieces, photos and prices go here.</p>
+  </div>
+  <div class="drop-wrap">
+  <div class="drop-stage" id="dropStage">
+
+    <article class="bra" data-bg="#F2DEDB" data-name="The Morello">
+      <div class="copy">
+        <span class="num" aria-hidden="true">01</span>
+        <span class="style label">Balconette · Underwire</span>
+        <h3>The Morello</h3>
+        <p class="desc">A straight-across balconette with a firm underwire and wide straps. Lifts and rounds without any plunge.</p>
+        <ul><li>D to H</li><li>Moulded cups</li><li>Cherry print</li></ul>
+        <div class="colour"><span class="swatches" role="group" aria-label="Colour, The Morello">
+          <button class="sw" type="button" id="sw-m1" aria-pressed="true" aria-label="Black cherry" style="--c:#4E1121" data-fab="#4E1121" data-mot="#E46A7E" data-trim="#2E0913"></button>
+          <button class="sw" type="button" id="sw-m2" aria-pressed="false" aria-label="Cherry red" style="--c:#B1243F" data-fab="#B1243F" data-mot="#FBE3E0" data-trim="#7A1028"></button>
+          <button class="sw" type="button" id="sw-m3" aria-pressed="false" aria-label="Midnight" style="--c:#1F2A44" data-fab="#1F2A44" data-mot="#F29BAA" data-trim="#121A2E"></button>
+        </span><span class="cname">Black cherry</span></div>
+        <div class="buy"><span class="price">Price TBC</span><a class="pill" href="#waitlist">Notify me</a></div>
+        <span class="ph">Example design, not the final product</span>
+      </div>
+      <div class="art"><span class="disc" aria-hidden="true"></span>
+        <div class="art-move">
+          <svg class="top" viewBox="0 0 600 430" role="img" aria-label="Example illustration of The Morello, a balconette bikini top in a cherry print" style="--fab:#4E1121;--mot:#E46A7E;--trim:#2E0913">
+            <defs>
+              <pattern id="pr-m" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+                <rect width="56" height="56" style="fill:var(--fab)"/>
+                <g fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke:var(--mot)"><path d="M15 7 C16 13 15 18 10 22 M15 7 C19 11 23 16 24 21"/><path d="M43 35 C44 41 43 46 38 50 M43 35 C47 39 51 44 52 49"/></g>
+                <g style="fill:var(--mot)"><circle cx="9" cy="25" r="4.6"/><circle cx="24.5" cy="24" r="4.6"/><circle cx="37" cy="53" r="4.6"/><circle cx="52.5" cy="52" r="4.6"/><path d="M15 7 c5 -4 10 -3 13 0 c-5 3 -9 3 -13 0z M43 35 c5 -4 10 -3 13 0 c-5 3 -9 3 -13 0z" opacity=".7"/></g>
+              </pattern>
+              <g id="m-half">
+                <path class="trim-s" d="M128 180 L151 6" stroke-width="17"/>
+                <rect x="129" y="74" width="26" height="12" rx="3" class="gold" stroke-width="3" transform="rotate(-7.5 142 80)"/>
+                <path class="fab" d="M114 200 L28 222 C17 225 17 262 28 265 L122 292 Z"/><path d="M114 200 L28 222 C17 225 17 262 28 265 L122 292 Z" fill="url(#gFlat)"/>
+                <path d="M116 184 C160 168 236 180 288 206 L290 262 C286 318 232 352 186 346 C138 340 108 300 108 250 C108 226 110 204 116 184Z" fill="url(#pr-m)"/>
+                <path d="M116 184 C160 168 236 180 288 206 L290 262 C286 318 232 352 186 346 C138 340 108 300 108 250 C108 226 110 204 116 184Z" fill="url(#gCup)"/>
+                <path class="seam" d="M204 180 C212 240 210 300 198 346"/>
+                <path class="trim-s" d="M116 184 C160 168 236 180 288 206" stroke-width="6"/>
+                <path class="trim-s" d="M290 258 C286 318 232 352 186 346 C138 340 108 300 108 248" stroke-width="9"/>
+                <path class="stitch" d="M286 262 C280 312 232 344 187 339 C144 334 115 298 114 252"/>
+                <circle cx="124" cy="184" r="9" class="gold" stroke-width="4"/>
+              </g>
+            </defs>
+            <ellipse cx="300" cy="400" rx="250" ry="20" fill="url(#gShadow)"/>
+            <use href="#m-half"/><use href="#m-half" transform="translate(600 0) scale(-1 1)"/>
+            <path class="trim" d="M286 204 L314 204 L311 300 L289 300 Z"/>
+            <rect x="12" y="228" width="16" height="32" rx="3" fill="#F7EDE6"/><circle cx="20" cy="237" r="2" fill="#B9A"/><circle cx="20" cy="251" r="2" fill="#B9A"/>
+            <rect x="572" y="228" width="16" height="32" rx="3" fill="#F7EDE6"/><path d="M577 237 h6 M577 251 h6" stroke="#B9A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M291 210 q9 -12 18 0 q-9 8 -18 0z" fill="url(#gGold)"/>
+          </svg>
+          <svg class="calls" viewBox="0 0 600 430" aria-hidden="true"><path pathLength="1" d="M461 92 L520 56"/><circle cx="461" cy="92" r="4"/><path pathLength="1" d="M186 346 L130 402"/><circle cx="186" cy="346" r="4"/><path pathLength="1" d="M28 240 L74 150"/><circle cx="28" cy="240" r="4"/></svg>
+          <span class="chip" style="--x:88;--y:11">Wide straps</span>
+          <span class="chip" style="--x:20;--y:95">Encased underwire</span>
+          <span class="chip" style="--x:11;--y:32">Hook-and-eye back</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="bra" data-bg="#F3E2B3" data-name="The Rainier">
+      <div class="copy">
+        <span class="num" aria-hidden="true">02</span>
+        <span class="style label">Halter triangle · Hidden support</span>
+        <h3>The Rainier</h3>
+        <p class="desc">The look of a string triangle, with a sewn-in underwire band and a sling inside each cup so it actually holds.</p>
+        <ul><li>D to GG</li><li>Neck and back ties</li><li>Contrast binding</li></ul>
+        <div class="colour"><span class="swatches" role="group" aria-label="Colour, The Rainier">
+          <button class="sw" type="button" id="sw-r1" aria-pressed="true" aria-label="Butter" style="--c:#F6EBD0" data-fab="#F6EBD0" data-mot="#F6EBD0" data-trim="#B1243F"></button>
+          <button class="sw" type="button" id="sw-r2" aria-pressed="false" aria-label="Blush" style="--c:#F2C4CB" data-fab="#F2C4CB" data-mot="#F2C4CB" data-trim="#4E1121"></button>
+          <button class="sw" type="button" id="sw-r3" aria-pressed="false" aria-label="Sage" style="--c:#A9C7B4" data-fab="#A9C7B4" data-mot="#A9C7B4" data-trim="#2F4A3C"></button>
+        </span><span class="cname">Butter</span></div>
+        <div class="buy"><span class="price">Price TBC</span><a class="pill" href="#waitlist">Notify me</a></div>
+        <span class="ph">Example design, not the final product</span>
+      </div>
+      <div class="art"><span class="disc" aria-hidden="true"></span>
+        <div class="art-move">
+          <svg class="top" viewBox="0 0 600 430" role="img" aria-label="Example illustration of The Rainier, a halter triangle bikini top with contrast binding" style="--fab:#F6EBD0;--mot:#F6EBD0;--trim:#B1243F">
+            <defs>
+              <g id="r-half">
+                <path class="trim-s" d="M214 96 C232 62 262 34 294 14" stroke-width="7"/>
+                <path class="fab" d="M214 92 C186 150 122 232 92 298 C150 322 246 322 294 300 C292 232 262 148 214 92Z"/>
+                <path d="M214 92 C186 150 122 232 92 298 C150 322 246 322 294 300 C292 232 262 148 214 92Z" fill="url(#gCup)"/>
+                <path class="seam" d="M128 304 q5 -20 15 -36 M158 310 q4 -22 12 -40 M190 313 q2 -22 7 -42 M222 312 q0 -22 2 -42 M254 308 q-2 -20 -3 -38" opacity=".6"/>
+                <path class="stitch" d="M120 288 C160 246 232 232 284 262" style="stroke:var(--trim)" opacity=".55"/>
+                <path class="trim-s" d="M214 92 C186 150 122 232 92 298 M294 300 C292 232 262 148 214 92" stroke-width="5"/>
+                <path class="trim-s" d="M56 309 C34 318 16 336 8 362 M56 311 C40 330 34 352 38 378" stroke-width="5"/>
+              </g>
+            </defs>
+            <ellipse cx="300" cy="400" rx="250" ry="20" fill="url(#gShadow)"/>
+            <use href="#r-half"/><use href="#r-half" transform="translate(600 0) scale(-1 1)"/>
+            <path class="trim" d="M54 296 Q300 338 546 296 L546 322 Q300 366 54 322 Z"/><path d="M54 296 Q300 338 546 296 L546 322 Q300 366 54 322 Z" fill="url(#gFlat)"/>
+            <path class="trim-s" d="M300 16 C282 -6 258 -4 262 12 C266 24 286 22 300 16 C314 22 334 24 338 12 C342 -4 318 -6 300 16 M300 16 C294 30 286 40 274 48 M300 16 C306 30 314 40 326 48" stroke-width="5.5"/>
+            <circle cx="300" cy="16" r="6" class="trim"/>
+          </svg>
+          <svg class="calls" viewBox="0 0 600 430" aria-hidden="true"><path pathLength="1" d="M338 12 L420 44"/><circle cx="338" cy="12" r="4"/><path pathLength="1" d="M150 262 L84 190"/><circle cx="150" cy="262" r="4"/><path pathLength="1" d="M566 350 L500 402"/><circle cx="566" cy="350" r="4"/></svg>
+          <span class="chip" style="--x:76;--y:10">Ties at the neck</span>
+          <span class="chip" style="--x:13;--y:42">Hidden underwire sling</span>
+          <span class="chip" style="--x:80;--y:95">Adjustable back tie</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="bra" data-bg="#F6C6CF" data-name="The Maraschino">
+      <div class="copy">
+        <span class="num" aria-hidden="true">03</span>
+        <span class="style label">Deep plunge · Padded</span>
+        <h3>The Maraschino</h3>
+        <p class="desc">A low plunge with side support panels that pull everything in and up. Made for showing off, with nothing slipping.</p>
+        <ul><li>DD to H</li><li>Side slings</li><li>Gingham</li></ul>
+        <div class="colour"><span class="swatches" role="group" aria-label="Colour, The Maraschino">
+          <button class="sw" type="button" id="sw-c1" aria-pressed="true" aria-label="Cherry gingham" style="--c:#B1243F" data-fab="#FBF4EF" data-mot="#B1243F" data-trim="#B1243F"></button>
+          <button class="sw" type="button" id="sw-c2" aria-pressed="false" aria-label="Wine gingham" style="--c:#4E1121" data-fab="#F8E9E6" data-mot="#4E1121" data-trim="#4E1121"></button>
+          <button class="sw" type="button" id="sw-c3" aria-pressed="false" aria-label="Liquorice gingham" style="--c:#24202A" data-fab="#F7F1EA" data-mot="#24202A" data-trim="#24202A"></button>
+        </span><span class="cname">Cherry gingham</span></div>
+        <div class="buy"><span class="price">Price TBC</span><a class="pill" href="#waitlist">Notify me</a></div>
+        <span class="ph">Example design, not the final product</span>
+      </div>
+      <div class="art"><span class="disc" aria-hidden="true"></span>
+        <div class="art-move">
+          <svg class="top" viewBox="0 0 600 430" role="img" aria-label="Example illustration of The Maraschino, a plunge bikini top in gingham" style="--fab:#FBF4EF;--mot:#B1243F;--trim:#B1243F">
+            <defs>
+              <pattern id="pr-c" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+                <rect width="26" height="26" style="fill:var(--fab)"/><rect width="13" height="26" opacity=".4" style="fill:var(--mot)"/><rect width="26" height="13" opacity=".4" style="fill:var(--mot)"/>
+              </pattern>
+              <g id="c-half">
+                <path class="trim-s" d="M136 116 L152 6" stroke-width="15"/>
+                <rect x="131" y="62" width="24" height="12" rx="3" class="gold" stroke-width="3" transform="rotate(-8 143 68)"/>
+                <path d="M108 214 L28 232 C17 235 17 268 28 271 L122 300 Z" fill="url(#pr-c)"/><path d="M108 214 L28 232 C17 235 17 268 28 271 L122 300 Z" fill="url(#gFlat)"/>
+                <path d="M122 118 C148 106 170 118 184 138 C230 192 268 258 294 322 C244 350 160 352 116 318 C90 276 96 176 122 118Z" fill="url(#pr-c)"/>
+                <path d="M122 118 C148 106 170 118 184 138 C230 192 268 258 294 322 C244 350 160 352 116 318 C90 276 96 176 122 118Z" fill="url(#gCup)"/>
+                <path class="seam" d="M152 114 C134 196 142 280 172 342"/>
+                <path class="stitch" d="M160 118 C143 198 150 276 178 338" style="stroke:var(--trim)" opacity=".5"/>
+                <path class="trim-s" d="M150 110 C200 150 262 250 294 322" stroke-width="5.5"/>
+                <path class="trim-s" d="M294 322 C244 350 160 352 116 318" stroke-width="9"/>
+                <circle cx="134" cy="116" r="9" class="gold" stroke-width="4"/>
+              </g>
+            </defs>
+            <ellipse cx="300" cy="400" rx="250" ry="20" fill="url(#gShadow)"/>
+            <use href="#c-half"/><use href="#c-half" transform="translate(600 0) scale(-1 1)"/>
+            <rect x="12" y="236" width="16" height="32" rx="3" fill="#F7EDE6"/><circle cx="20" cy="245" r="2" fill="#B9A"/><circle cx="20" cy="259" r="2" fill="#B9A"/>
+            <rect x="572" y="236" width="16" height="32" rx="3" fill="#F7EDE6"/><path d="M577 245 h6 M577 259 h6" stroke="#B9A" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="300" cy="322" r="13" class="gold" stroke-width="5.5"/>
+          </svg>
+          <svg class="calls" viewBox="0 0 600 430" aria-hidden="true"><path pathLength="1" d="M122 232 L66 150"/><circle cx="122" cy="232" r="4"/><path pathLength="1" d="M300 304 L300 150"/><circle cx="300" cy="304" r="4"/><path pathLength="1" d="M572 262 L516 384"/><circle cx="572" cy="262" r="4"/></svg>
+          <span class="chip" style="--x:11;--y:32">Side support sling</span>
+          <span class="chip" style="--x:50;--y:32">Low plunge</span>
+          <span class="chip" style="--x:84;--y:91">Hook-and-eye back</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="drop-ui">
+      <div class="tabs" role="group" aria-label="Drop 1 styles">
+        <button class="tab on" type="button" id="tab-1"><span class="label">01 <em>The Morello</em></span><i><b></b></i></button>
+        <button class="tab" type="button" id="tab-2"><span class="label">02 <em>The Rainier</em></span><i><b></b></i></button>
+        <button class="tab" type="button" id="tab-3"><span class="label">03 <em>The Maraschino</em></span><i><b></b></i></button>
+      </div>
+      <span class="label" id="dropCount" aria-hidden="true">01 / 03</span>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="feat sheet" data-nav="light" aria-labelledby="feat-h">
+  <div class="in head"><span class="label">Built in</span><h2 class="h2" id="feat-h"><span class="mask"><span>What holds it all together.</span></span></h2><p data-rise>The details that make a top work on a fuller bust, in the water and out of it.</p></div>
+  <div class="fan" id="fan">
+    <div class="fcard" style="--k:-2"><div class="fin"><div class="ic"><svg class="mark" aria-hidden="true"><use href="#mk"/></svg></div><div><h4>Sized by cup</h4><p>D through H, matched to your band. No more choosing between the cup and the strap.</p></div></div></div>
+    <div class="fcard" style="--k:-1"><div class="fin"><div class="ic"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9 C7 20 19 20 23 9"/></svg></div><div><h4>Real underwire</h4><p>Encased and padded so it lifts without digging in.</p></div></div></div>
+    <div class="fcard" style="--k:0"><div class="fin"><div class="ic"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3 V23 M18 3 V23"/></svg></div><div><h4>Wide, cushioned straps</h4><p>They spread the weight so your shoulders don't carry it all.</p></div></div></div>
+    <div class="fcard" style="--k:1"><div class="fin"><div class="ic"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8 H22 M4 13 H22 M4 18 H22"/></svg></div><div><h4>Double-lined</h4><p>Opaque when wet, smooth under the print.</p></div></div></div>
+    <div class="fcard" style="--k:2"><div class="fin"><div class="ic"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 13 h14 M9 9 l-3 4 3 4 M17 9 l3 4 -3 4"/></svg></div><div><h4>Hook-and-eye band</h4><p>Adjusts like a bra, so it fits on day one and day one hundred.</p></div></div></div>
+  </div>
+</section>
+
+<div class="marquee" data-nav="dark" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<section class="wait" id="waitlist" data-nav="dark" aria-labelledby="wait-h">
+  <svg class="mark drift a" aria-hidden="true"><use href="#mk"/></svg>
+  <svg class="mark drift b" aria-hidden="true"><use href="#mk"/></svg>
+  <div class="in">
+    <div class="wait-mark"><svg class="mark" viewBox="-4 0 208 160" aria-hidden="true"><g class="stems"><path class="d" d="M100 14 C98 38 80 62 72 84"/><path class="d" d="M100 14 C103 40 120 62 128 84"/></g>
+<g class="leaf"><path class="d" d="M101 18 C118 4 152 4 176 16 C158 30 122 32 101 18 Z"/><path class="d" d="M108 18 C130 16 152 15 170 16" stroke-width="1.5"/></g>
+<g class="cup cup-l"><path class="d" d="M72 84 C62 78 48 82 44 96 C40 112 52 128 74 132 C90 134 99 124 98 112 C97 98 86 86 72 84 Z"/>
+<ellipse class="f" cx="57" cy="98" rx="6.5" ry="3.8" transform="rotate(-20 57 98)"/><circle class="f" cx="67" cy="94" r="2.2"/>
+<path class="d" d="M38 90 C28 104 26 124 34 138 C44 152 70 156 98 146" stroke-width="3.4"/>
+<path class="d" d="M44 92 C36 106 34 122 40 134 C50 146 72 150 96 141" stroke-width="2"/>
+<path class="d" d="M40 90 C38 80 40 70 46 60 C50 70 56 80 62 84" stroke-width="2.6"/>
+<circle class="d" cx="38" cy="90" r="3.2" stroke-width="2"/>
+<path class="d" d="M31 132 C24 136 20 142 16 150 M31 132 C26 140 25 146 24 154" stroke-width="2"/>
+<path class="d" d="M99 143 C88 146 74 150 60 150 M99 141 C90 139 78 139 66 141" stroke-width="1.6"/>
+</g>
+<g class="cup cup-r"><g transform="translate(200 0) scale(-1 1)"><path class="d" d="M72 84 C62 78 48 82 44 96 C40 112 52 128 74 132 C90 134 99 124 98 112 C97 98 86 86 72 84 Z"/>
+<ellipse class="f" cx="57" cy="98" rx="6.5" ry="3.8" transform="rotate(-20 57 98)"/><circle class="f" cx="67" cy="94" r="2.2"/>
+<path class="d" d="M38 90 C28 104 26 124 34 138 C44 152 70 156 98 146" stroke-width="3.4"/>
+<path class="d" d="M44 92 C36 106 34 122 40 134 C50 146 72 150 96 141" stroke-width="2"/>
+<path class="d" d="M40 90 C38 80 40 70 46 60 C50 70 56 80 62 84" stroke-width="2.6"/>
+<circle class="d" cx="38" cy="90" r="3.2" stroke-width="2"/>
+<path class="d" d="M31 132 C24 136 20 142 16 150 M31 132 C26 140 25 146 24 154" stroke-width="2"/>
+<path class="d" d="M99 143 C88 146 74 150 60 150 M99 141 C90 139 78 139 66 141" stroke-width="1.6"/>
+</g></g>
+<g class="ties"><path class="d" d="M95 140 C98 137 102 137 105 140 C102 143 98 143 95 140 Z" stroke-width="1.8"/></g></svg></div>
+    <h2 id="wait-h"><span class="mask"><span>Be first in line for <em>Drop 1.</em></span></span></h2>
+    <p data-rise>Get early access to the first three styles, a fit guide, and a say in what comes next.</p>
+    <form id="wl" novalidate data-rise>
+      <label for="email">Email address</label>
+      <input id="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+      <button class="btn" type="submit" id="wl-submit">Notify me</button>
+    </form>
+    <div class="status" id="wlStatus" role="status"></div>
+    <a class="ig" href="https://www.instagram.com/bustdwear/" target="_blank" rel="noopener">Follow the countdown on Instagram, @bustdwear</a>
+    <span class="small-note">Preview page. Sign-ups aren't collected yet.</span>
+  </div>
+</section>
+
+<footer data-nav="dark">
+  <div class="in"><span>Swimwear for D cups and up · Coming soon</span><a href="https://www.instagram.com/bustdwear/" target="_blank" rel="noopener">Instagram @bustdwear</a></div>
+  <div class="foot-giant" aria-hidden="true">Bust'D</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const markUse='<svg class="mark" aria-hidden="true"><use href="#mk"/></svg>';
+
+  // ring of cup sizes
+  const sizes=['D','DD','E','F','FF','G','GG','H'];
+  $('#ring').innerHTML=sizes.map((s,i)=>`<div class="cupc" style="--i:${i}"><small>Cup</small><b>${s}</b>${markUse}</div>`).join('');
+  // marquee content
+  const unit=`<span class="t">D cup and up ${markUse} Built to hold ${markUse} Made for summer ${markUse} Drop 1 coming soon ${markUse}</span>`;
+  $('#mq').innerHTML=unit+unit+unit;
+  // waitlist (preview only)
+  $('#wl').addEventListener('submit',e=>{e.preventDefault();const v=$('#email'),s=$('#wlStatus');
+    s.textContent=v.checkValidity()&&v.value?'Looks good. Sign-ups will be switched on before launch, so this one wasn’t saved.':'Enter an email address like name@example.com.';});
+  // colourways: each swatch recolours its example top
+  $$('.bra').forEach(b=>{const top=$('svg.top',b),name=$('.cname',b),sws=$$('.sw',b);
+    sws.forEach(sw=>sw.addEventListener('click',()=>{
+      sws.forEach(o=>o.setAttribute('aria-pressed',o===sw?'true':'false'));
+      top.style.setProperty('--fab',sw.dataset.fab);top.style.setProperty('--mot',sw.dataset.mot);top.style.setProperty('--trim',sw.dataset.trim);
+      name.textContent=sw.getAttribute('aria-label');
+      if(window.gsap&&document.documentElement.classList.contains('motion')) gsap.fromTo(top,{scale:.93},{scale:1,duration:.9,ease:'elastic.out(1,.55)',overwrite:'auto'});
+    }));});
+
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!window.gsap||!window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const root=document.documentElement; root.classList.add('motion');
+  const nav=$('.nav'), wine='#4E1121';
+  const clamp=gsap.utils.clamp;
+
+  // smooth scroll
+  let lenis=null;
+  if(window.Lenis){lenis=new Lenis({lerp:.085,smoothWheel:true});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+  const goTo=(y,d=1.5)=>{ if(lenis) lenis.scrollTo(y,{duration:d}); else window.scrollTo({top:y,behavior:'smooth'}); };
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();goTo(t.getBoundingClientRect().top+window.scrollY,1.7);}}));
+
+  // ---------- HERO ----------
+  const hero=$('.hero'), giant=$('.giant'), words=$$('.giant .word'), blot=$('.blot');
+  let cover=10;
+  function fit(){
+    giant.style.setProperty('--fs','100px');
+    const mw=words[0].getBoundingClientRect().width||1;
+    const fs=Math.min(100*giant.clientWidth/mw, hero.clientHeight*.5);
+    giant.style.setProperty('--fs',fs.toFixed(1)+'px');
+    // the blot grows out of the right-hand cherry
+    const c=$('.cherries').getBoundingClientRect(), h=hero.getBoundingClientRect();
+    const x=c.left-h.left+c.width*.74, y=c.top-h.top+c.height*.76;
+    blot.style.left=x+'px'; blot.style.top=y+'px';
+    cover=Math.hypot(Math.max(x,h.width-x),Math.max(y,h.height-y))*2/200*1.08;
+  }
+  fit();
+
+  // cherries swing on a spring: they lean with the pointer, kick with scroll speed, and wobble when tapped
+  const swing=$('.swing'); let ang=16, vel=0, target=0, heroOn=true;
+  const setRot=gsap.quickSetter(swing,'rotation','deg');
+  addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') target=(e.clientX/innerWidth-.5)*-9; },{passive:true});
+  swing.addEventListener('pointerdown',()=>{ vel+=(ang>0?-1:1)*(2.2+Math.random()*1.4); });
+  if(lenis) lenis.on('scroll',l=>{ if(heroOn) vel+=clamp(-.9,.9,l.velocity*.012); });
+  gsap.ticker.add(()=>{ if(!heroOn) return; const d=Math.min(gsap.ticker.deltaRatio(60),3);
+    vel+=((target-ang)*.022 - vel*.055)*d; ang+=vel*d; setRot(ang); });
+
+  // load-in: letters rise, the cherries drop and settle
+  gsap.set('.giant .l',{clipPath:'inset(-60% -40% -14% -40%)'});
+  const intro=gsap.timeline({defaults:{ease:'expo.out'}});
+  intro.from('.giant .l > i',{yPercent:125,duration:1.5,stagger:{each:.07}},.1)
+       .from('.ch-intro',{y:()=>-innerHeight*.9,duration:1.5,ease:'power3.out'},.35)
+       .from('.hero-foot > *',{y:30,opacity:0,duration:1.2,stagger:.1},.9)
+       .from('.nav',{yPercent:-60,opacity:0,duration:1.1},.7)
+       .set('.giant .l',{clipPath:'none'});
+
+  // scroll: the word parts, the cherries sink, one cherry swells into the wine screen, the statement writes itself
+  const h2=$('[data-words]');
+  const wrapWords=node=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(/^\s+$/.test(w)||!w){f.appendChild(document.createTextNode(w));}else{const s=document.createElement('span');s.className='w';s.textContent=w;f.appendChild(s);}});n.replaceWith(f);}else wrapWords(n);});};
+  wrapWords(h2);
+  const ht=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.hero-wrap',start:'top top',end:'bottom bottom',scrub:.7,invalidateOnRefresh:true,
+    onUpdate:s=>{nav.classList.toggle('on-dark',s.progress>.5);},onToggle:s=>{heroOn=s.isActive||s.progress===0;}}});
+  ht.to('.giant .lB',{xPercent:-34,duration:.42},0).to('.giant .lu',{xPercent:-26,duration:.42},0).to('.giant .ls',{xPercent:-10,duration:.42},0)
+    .to('.giant .lt',{xPercent:14,duration:.42},0).to('.giant .la',{xPercent:40,duration:.42},0).to('.giant .lD',{xPercent:24,duration:.42},0)
+    .to('.ch-scroll',{yPercent:9,scale:1.16,duration:.42},0)
+    .to('.hero-foot',{autoAlpha:0,y:-24,duration:.14},.03)
+    .fromTo(blot,{scale:0},{scale:()=>cover,duration:.3,ease:'power2.in'},.26)
+    .to(blot,{backgroundColor:wine,duration:.16},.42)
+    .fromTo('.statement .label',{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.06},.56)
+    .fromTo($$('.w',h2),{autoAlpha:0,y:26},{autoAlpha:1,y:0,stagger:.022,duration:.07,ease:'power1.out'},.58)
+    .to({}, {duration:.01}, .99);
+
+  // ---------- shared reveals ----------
+  $$('.mask > span').forEach(el=>gsap.from(el,{yPercent:112,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:el.parentNode,start:'top 88%'}}));
+  $$('[data-rise]').forEach(el=>gsap.from(el,{y:36,opacity:0,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+  $$('.head .label, .drop-intro .label, .venn > .label').forEach(el=>gsap.from(el,{opacity:0,y:14,duration:1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+  $$('[data-count]').forEach(b=>{const o={v:0};gsap.to(o,{v:+b.dataset.count,duration:1.8,ease:'power3.out',scrollTrigger:{trigger:b,start:'top 92%'},onUpdate:()=>b.textContent=Math.round(o.v)});});
+  // nav colour follows the section under it
+  $$('[data-nav]').forEach(sec=>ScrollTrigger.create({trigger:sec,start:'top 40px',end:'bottom 40px',onToggle:s=>{ if(s.isActive) nav.classList.toggle('on-dark',sec.dataset.nav==='dark'); }}));
+
+  // ---------- THE GAP: two circles slide together ----------
+  const vst={trigger:'.venn svg',start:'top 92%',end:'center 48%',scrub:.8};
+  gsap.fromTo('.va',{attr:{cx:250}},{attr:{cx:395},ease:'none',scrollTrigger:vst});
+  gsap.fromTo('.vb',{attr:{cx:750}},{attr:{cx:605},ease:'none',scrollTrigger:vst});
+  gsap.from('.vmark',{opacity:0,ease:'none',scrollTrigger:{trigger:'.venn svg',start:'center 62%',end:'center 48%',scrub:.8}});
+  gsap.from('.venn-cap > *',{y:24,opacity:0,stagger:.1,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.venn-cap',start:'top 94%'}});
+
+  // ---------- RING: spins with scroll, and by hand ----------
+  const ring=$('#ring'), stage3d=$('#stage3d'); let sRot=18, dRot=0, dVel=0, dragging=false, lastX=0, ringOn=false;
+  ScrollTrigger.create({trigger:'.ring-sec',start:'top bottom',end:'bottom top',onUpdate:s=>{sRot=50-340*s.progress;},onToggle:s=>{ringOn=s.isActive;}});
+  stage3d.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;dVel=0;});
+  addEventListener('pointermove',e=>{ if(!dragging) return; const dx=e.clientX-lastX; lastX=e.clientX; dRot+=dx*.32; dVel=dx*.32; },{passive:true});
+  addEventListener('pointerup',()=>{dragging=false;}); addEventListener('pointercancel',()=>{dragging=false;});
+  let shown=sRot;
+  gsap.ticker.add(()=>{ if(!ringOn) return; if(!dragging){dRot+=dVel;dVel*=.95;} shown+=((sRot+dRot)-shown)*.12; ring.style.transform=`rotateX(-10deg) rotateY(${shown.toFixed(2)}deg)`; });
+
+  // ---------- DROP 1: pinned stage ----------
+  const bras=$$('.bra'), n=bras.length, stage=$('#dropStage'), wrap=$('.drop-wrap'), tabs=$$('.tab'), bars=$$('.tab i b'), count=$('#dropCount');
+  const bgs=bras.map(b=>b.dataset.bg);
+  gsap.set(stage,{backgroundColor:bgs[0]});
+  bras.forEach((b,i)=>{ if(i) gsap.set(b,{autoAlpha:0}); });
+  let cur=-1;
+  const dt=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:wrap,start:'top top',end:'bottom bottom',scrub:.6,
+    onUpdate:s=>{const u=s.progress*n, idx=Math.min(n-1,Math.floor(u+.14));
+      if(idx!==cur){cur=idx;count.textContent='0'+(idx+1)+' / 0'+n;tabs.forEach((t,i)=>t.classList.toggle('on',i===idx));}
+      bars.forEach((bar,i)=>gsap.set(bar,{scaleX:clamp(0,1,u-i)}));}}});
+  bras.forEach((b,i)=>{
+    const mv=$('.art-move',b), top=$('svg.top',b), disc=$('.disc',b), copy=$$('.copy > *',b);
+    const st=Math.max(0,i-.2);
+    dt.fromTo(top,{rotate:-3,yPercent:2},{rotate:3,yPercent:-3,duration:i+1-st},st);
+    dt.fromTo(disc,{scale:.86},{scale:1.08,duration:i+1-st},st);
+    if(i<n-1){
+      const nb=bras[i+1];
+      dt.to(copy,{y:-34,autoAlpha:0,stagger:.012,duration:.12,ease:'power2.in'},i+.7)
+        .to(mv,{xPercent:-46,rotate:-12,scale:.72,autoAlpha:0,duration:.18,ease:'power2.in'},i+.7)
+        .to(stage,{backgroundColor:bgs[i+1],duration:.26},i+.72)
+        .set(nb,{autoAlpha:1},i+.8)
+        .fromTo($('.art-move',nb),{xPercent:46,rotate:12,scale:.72,autoAlpha:0},{xPercent:0,rotate:0,scale:1,autoAlpha:1,duration:.2,ease:'power2.out'},i+.82)
+        .fromTo($$('.copy > *',nb),{y:40,autoAlpha:0},{y:0,autoAlpha:1,stagger:.014,duration:.14,ease:'power2.out'},i+.86)
+        .fromTo($$('.calls path',nb),{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:.08,stagger:.02},i+1)
+        .fromTo($$('.calls circle',nb),{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.05,stagger:.02},i+.99)
+        .fromTo($$('.chip',nb),{autoAlpha:0,scale:.8},{autoAlpha:1,scale:1,duration:.06,stagger:.02},i+1.05)
+        .set(b,{autoAlpha:0},i+1);
+    }
+  });
+  dt.to({}, {duration:.001}, n-.001);
+  // first top: its stage arrives once, when the section does
+  const b0=bras[0];
+  gsap.timeline({scrollTrigger:{trigger:wrap,start:'top 55%'}})
+    .from($('.art-move',b0),{yPercent:18,scale:.84,autoAlpha:0,duration:1.5,ease:'expo.out'},0)
+    .from($$('.copy > *',b0),{y:44,autoAlpha:0,duration:1.2,stagger:.07,ease:'expo.out'},.1)
+    .fromTo($$('.calls path',b0),{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:.7,stagger:.12,ease:'power2.out'},.8)
+    .from($$('.calls circle',b0),{scale:0,transformOrigin:'50% 50%',duration:.4,stagger:.12,ease:'back.out(2)'},.75)
+    .from($$('.chip',b0),{autoAlpha:0,scale:.8,duration:.6,stagger:.12,ease:'back.out(1.8)'},1.05);
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>{const r=wrap.getBoundingClientRect(), topY=r.top+window.scrollY, span=wrap.offsetHeight-innerHeight; goTo(topY+span*((i+.3)/n),1.4);}));
+
+  // ---------- FAN: cards deal out of a stack into an arc ----------
+  if(matchMedia('(min-width: 761px)').matches) gsap.from('.fcard',{rotate:0,y:150,ease:'none',scrollTrigger:{trigger:'#fan',start:'top 96%',end:'center 58%',scrub:.8}});
+  else gsap.from('.fcard',{y:40,opacity:0,stagger:.08,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'#fan',start:'top 85%'}});
+
+  // ---------- MARQUEE: drifts, and runs with scroll speed ----------
+  const loop=gsap.to('#mq',{xPercent:-33.3333,ease:'none',duration:24,repeat:-1});
+  ScrollTrigger.create({onUpdate:s=>{const v=Math.min(5,1+Math.abs(s.getVelocity())/500);gsap.to(loop,{timeScale:s.direction*v,duration:.4,overwrite:true});}});
+
+  // ---------- WAITLIST + FOOTER ----------
+  const wm=$('.wait-mark');
+  $$('.d',wm).forEach(p=>{const L=p.getTotalLength();gsap.set(p,{strokeDasharray:L,strokeDashoffset:L});});
+  gsap.to($$('.d',wm),{strokeDashoffset:0,duration:1.8,ease:'power2.inOut',stagger:.05,scrollTrigger:{trigger:'.wait',start:'top 70%'}});
+  gsap.from($$('.f',wm),{opacity:0,duration:.6,delay:1.4,scrollTrigger:{trigger:'.wait',start:'top 70%'}});
+  gsap.fromTo('.drift.a',{yPercent:30,rotate:-14},{yPercent:-30,rotate:6,ease:'none',scrollTrigger:{trigger:'.wait',start:'top bottom',end:'bottom top',scrub:1}});
+  gsap.fromTo('.drift.b',{yPercent:-20,rotate:16},{yPercent:36,rotate:-4,ease:'none',scrollTrigger:{trigger:'.wait',start:'top bottom',end:'bottom top',scrub:1}});
+  gsap.from('.foot-giant',{yPercent:42,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:.8}});
+
+  // keep measurements honest once fonts and layout settle
+  let rz; const refit=()=>{fit();ScrollTrigger.refresh();};
+  addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(refit,180);});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(refit);
+  addEventListener('load',refit);
+})();
+</script>
